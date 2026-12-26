@@ -44,7 +44,7 @@ body.obs .ui.ctl{display:none!important}
 #feed .m b{color:var(--pk);margin-right:5px}
 #feed .m.sys{background:#ffe6a8ee}
 @keyframes pop{from{transform:translateX(14px);opacity:0}}
-#modeRow{right:14px;top:88px;display:flex;gap:8px}
+#modeRow{right:14px;top:88px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 300px)}
 .pill{background:#fff6f9f2;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13.5px;box-shadow:0 0 0 2px var(--line),0 4px 10px #3a0f2a44;min-height:40px;white-space:nowrap}
 .pill.on{background:linear-gradient(#f36f9b,#d1436f);color:#fff;box-shadow:0 0 0 2px #fff,0 4px 10px #3a0f2a44}
 .lb{left:0;right:0;height:9vh;background:#0b0710;z-index:4;pointer-events:none;transition:transform .6s}
@@ -71,6 +71,36 @@ body.studio .ui.ctl{display:none!important}
 #stBar .x{background:#2b1d1f;color:#fff}
 body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
 @media(max-width:760px){#stPanel{left:8px;right:8px;width:auto;top:auto;bottom:84px;height:40vh}#stTitle{top:62px;padding:4px 14px}#stTitle b{font-size:17px}body.studio #feed{display:none}#stBar{bottom:8px}#stBar button{min-width:52px}}
+/* quiz */
+#quiz{inset:0;z-index:22;background:#2a0f2ad9;display:none;place-items:center;padding:14px}#quiz.on{display:grid}
+#quiz .qcard{width:min(1000px,100%);height:min(94vh,860px);display:flex;flex-direction:column;overflow:hidden}
+#quiz header{background:linear-gradient(#f36f9b,#d1436f);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+#quiz header h2{margin:0;font:400 clamp(18px,2.6vw,24px) Pacifico;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#quiz header button{color:#fff;font-size:24px;min-width:44px;min-height:44px;border-radius:12px}
+#quiz header .bk{font-size:14px;font-weight:700;background:#fff3;padding:0 12px}
+#qzMain{overflow:auto;padding:16px 18px 22px;flex:1}
+.qzIntro{margin:0 0 12px;color:var(--mute);font-size:14px}
+.lvGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.lv{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 2px #fbd9e4;display:grid;gap:6px;align-content:start}
+.lv .tag{font:400 30px/1 Pacifico;color:#c8396a}.lv .th{font-weight:700}.lv small{color:var(--mute);font-size:12.5px;line-height:1.4}
+.lv .go{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#ffeef4;border-radius:12px;padding:7px 10px;font-weight:700;font-size:13.5px;min-height:42px;text-align:left}
+.lv .go:hover{background:#ffd9e5}.stars{color:#f0a92b;letter-spacing:1px;white-space:nowrap;font-size:14px}
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}.qtop b{white-space:nowrap;font-size:14px;color:var(--rose)}
+.prog{flex:1;height:10px;background:#ffe1ea;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#f37aa0,#f3c35b);transition:width .3s}
+.qzBody{display:grid;gap:18px}.qzBody.read{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.passage{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:inset 0 0 0 2px #fbd9e4;font-size:16px;line-height:1.75;white-space:pre-line;max-height:66vh;overflow:auto}
+.passage h3{margin:0 0 6px;font:400 22px Pacifico;color:#c8396a;white-space:normal;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.qtext{font-size:clamp(18px,2.2vw,22px);font-weight:700;margin:4px 0 14px;line-height:1.45}
+.opts{display:grid;gap:8px}.opt{background:#fff;border-radius:14px;padding:11px 14px;text-align:left;font-size:16px;font-weight:700;box-shadow:inset 0 0 0 2px #f6d3df;min-height:50px;display:flex;gap:10px;align-items:center}
+.opt span{flex:none;width:28px;height:28px;border-radius:50%;background:#ffe1ea;display:grid;place-items:center;font-size:13px;color:var(--rose)}
+.opt:hover:not(:disabled){background:#fff3f7}.opt:disabled{cursor:default}
+.opt.ok{background:#e3f7ea;box-shadow:inset 0 0 0 2px #3a9a5a}.opt.no{background:#fde4e8;box-shadow:inset 0 0 0 2px #d62f55}
+.fb{margin-top:12px;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5}.fb.ok{background:#e3f7ea;color:#1f6a42}.fb.no{background:#fde4e8;color:#a3213f}
+.qnav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.qnav .btn{width:auto;flex:1;min-width:140px}
+.spk{background:#ffeef4;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--rose);min-height:36px;flex:none}
+.res{text-align:center;padding:10px 0}.res .big{font:400 64px/1.1 Pacifico;color:#c8396a}.res .stars{font-size:36px;letter-spacing:6px}
+.rv{display:grid;gap:8px;margin-top:14px;text-align:left}.rv div{background:#fff;border-radius:12px;padding:9px 12px;box-shadow:inset 0 0 0 2px #fbd9e4;font-size:14px}.rv .w{box-shadow:inset 0 0 0 2px #f4a3b5}
+@media(max-width:760px){.qzBody.read{grid-template-columns:1fr}.passage{max-height:34vh;font-size:15px}#quiz{padding:6px}#quiz .qcard{height:96vh}#qzMain{padding:12px}}
 /* toast & wish */
 #toast{top:clamp(86px,9vw,96px);left:50%;transform:translateX(-50%);padding:8px 20px;font-weight:700;opacity:0;transition:.4s;pointer-events:none;text-align:center;max-width:60vw}
 #toast.on{opacity:1}
@@ -186,7 +216,7 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
   <button class="rb" data-s="album"><i>🖼️</i>คลังภาพ</button>
   <button class="rb" data-s="admin"><i>⚙️</i>ตั้งค่า</button>
 </div>
-<div class="ui ctl" id="modeRow"><button class="pill" id="tourBtn">🚶 เที่ยวงานอัตโนมัติ</button><button class="pill" id="studioBtn">🎄 สตูดิโอแต่งต้นไม้</button><button class="pill" id="cineBtn">🎬 มุมกล้อง Cinema</button></div>
+<div class="ui ctl" id="modeRow"><button class="pill" id="tourBtn">🚶 เที่ยวงานอัตโนมัติ</button><button class="pill" id="quizBtn">📝 English Quiz</button><button class="pill" id="studioBtn">🎄 สตูดิโอแต่งต้นไม้</button><button class="pill" id="cineBtn">🎬 มุมกล้อง Cinema</button></div>
 <div class="ui lb" id="lbT"></div><div class="ui lb" id="lbB"></div>
 <div class="ui" id="feed" aria-live="polite"></div>
 <div class="ui frost" id="toast"></div>
@@ -313,6 +343,10 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
   <div id="recent"></div>
   <button type="button" class="btn g" id="guestGo">เล่นแบบผู้เยี่ยมชม (ไม่บันทึกข้อมูล)</button>
   <small>บัญชีผู้เล่นเก็บไว้ในเบราว์เซอร์ของเครื่องนี้ ชุด ต้นไม้ และของขวัญจะจำแยกตามแต่ละคน</small>
+</div></div>
+<div class="ui" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qzTitle"><div class="qcard frost">
+  <header><button type="button" class="bk" id="qzBack" hidden>‹ เลือกระดับ</button><h2 id="qzTitle">Christmas English Challenge</h2><button type="button" id="qzClose" aria-label="ปิด">×</button></header>
+  <div id="qzMain"></div>
 </div></div>
 <div class="ui" id="lock" role="dialog" aria-modal="true"><div class="card frost">
   <h2 id="lkTitle">🔒 ใส่รหัสแอดมิน</h2><p id="lkSub"></p>
@@ -994,7 +1028,7 @@ const BOTC=['ไฟกระพริบ','ไฟวิ่ง','ไฟสาย�
 let bots=true,botT=4;
 
 /* ---------- activity panel ---------- */
-const ACTS=[['🎄','สตูดิโอแต่งต้นคริสต์มาส',()=>enterStudio()],['🎁','ส่งของขวัญ',()=>actGift(me,nearestOther(me))],['📷','ถ่ายรูป Photobooth',()=>actPhoto(me,nearestOther(me))],
+const ACTS=[['📝','English Quiz A1–C1',()=>qzOpen()],['🎄','สตูดิโอแต่งต้นคริสต์มาส',()=>enterStudio()],['🎁','ส่งของขวัญ',()=>actGift(me,nearestOther(me))],['📷','ถ่ายรูป Photobooth',()=>actPhoto(me,nearestOther(me))],
   ['🍿','ป๊อปคอร์น & เครื่องดื่ม',()=>openSheet('menu')],['🎬','โรงหนังกลางแจ้ง',()=>openSheet('cinema')],['☕','ร้านโกโก้ / ขนม',()=>Math.random()<.6?actCocoa(me):actPastry(me)],['🍪','ทำคุกกี้ขนมปังขิง',()=>actCookie(me)],['⛸️','เล่นสเก็ตน้ำแข็ง',()=>actSkate(me)],
   ['⛄','เล่นหิมะ / ปั้นตุ๊กตาหิมะ',()=>actSnow(me)],['👗','เดินแฟชั่นโชว์',()=>actFashion(me)],['💕','ม้านั่งคู่รัก',()=>actBench(me,nearestOther(me))],['🗺️','เที่ยวตลาด',()=>actWander(me)]];
 ACTS.forEach(([i,n,f])=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i>${i}</i>`;b.append(n);b.onclick=()=>{f();$('#acts').classList.remove('on')};$('#acts').appendChild(b)});
@@ -1111,7 +1145,7 @@ $('#studioBtn').onclick=enterStudio;
 
 /* ---------- input: walk, camera ---------- */
 let camYaw=0,camPitch=.42,camDist=10;const keys={};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='h')document.body.classList.toggle('obs');if(e.key==='Escape'){if($('#modal').classList.contains('on'))$('#modal').classList.remove('on');else if(studio)exitStudio()}if(studio&&(e.key==='z'||e.key==='Z')&&(e.ctrlKey||e.metaKey))$('#stUndo').click()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='h'&&!qzOn)document.body.classList.toggle('obs');if(e.key==='Escape'){if($('#modal').classList.contains('on'))$('#modal').classList.remove('on');else if(studio)exitStudio()}if(studio&&(e.key==='z'||e.key==='Z')&&(e.ctrlKey||e.metaKey))$('#stUndo').click()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 const cv=$('#c');let drag=null;const ray=new THREE.Raycaster(),plane=new THREE.Plane(V(0,1,0),0);
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)});
@@ -1126,7 +1160,7 @@ const OBST=[[0,0,4.1],[19,-11,3.8]];
 let frameN=0;const clock=new THREE.Clock();const camLook=V(0,2,0);let twk=0;
 function update(dt,t){
   let kx=0,kz=0;if(keys.w||keys.arrowup)kz-=1;if(keys.s||keys.arrowdown)kz+=1;if(keys.a||keys.arrowleft)kx-=1;if(keys.d||keys.arrowright)kx+=1;
-  if((kx||kz)&&!parade&&!studio){stopTour();me.target=null;me.cb=null;busy(me,false);standUp(me);const s=Math.sin(camYaw),c=Math.cos(camYaw);const dx=kx*c+kz*s,dz=-kx*s+kz*c,l=Math.hypot(dx,dz);
+  if((kx||kz)&&!parade&&!studio&&!qzOn){stopTour();me.target=null;me.cb=null;busy(me,false);standUp(me);const s=Math.sin(camYaw),c=Math.cos(camYaw);const dx=kx*c+kz*s,dz=-kx*s+kz*c,l=Math.hypot(dx,dz);
     me.p.x+=dx/l*me.speed*dt;me.p.z+=dz/l*me.speed*dt;me.root.rotation.y=Math.atan2(dx,dz);me.walk+=dt*8}
   if(parade){parade.t-=dt;parade.a+=dt*.16;if(parade.t<=0){chars.forEach(c=>c.busy=false);parade=null;toast('ขบวนพาเหรดจบแล้ว เย้!')}}
   for(const c of chars){
@@ -1190,6 +1224,160 @@ setNpc(10);syncDress();saveMe();renderAlbum();updCount();
 feed('ระบบ','ยินดีต้อนรับสู่ตลาดคริสต์มาส! ผู้ชมจำลองกำลังพิมพ์คำสั่งเพื่อทดสอบ',true);
 camera.position.set(0,12,30);
 frame();
+const QZ={
+A1:{th:'เริ่มต้น',desc:'คำศัพท์พื้นฐานรอบตัวในวันคริสต์มาส',
+vocab:[
+['🎄 What is this?',['a Christmas tree','a candy cane','a bell','a stocking'],'🎄 คือ Christmas tree = ต้นคริสต์มาส'],
+['❄️ Snow is ___.',['white','red','hot','green'],'หิมะ (snow) มีสีขาว = white'],
+['🎁 We give ___ to our friends at Christmas.',['gifts','trees','chairs','shoes'],'gift = ของขวัญ เราให้ของขวัญเพื่อน ๆ'],
+['⛄ A man made of snow is a ___.',['snowman','snowball','snowflake','snowboard'],'snowman = ตุ๊กตาหิมะ (snow + man)'],
+['🦌 Santa\'s animals are ___.',['reindeer','cats','horses','dogs'],'reindeer = กวางเรนเดียร์ ที่ลากเลื่อนของซานต้า'],
+['🔔 It goes "ding-dong". It is a ___.',['bell','star','card','candle'],'bell = กระดิ่ง ส่งเสียง ding-dong'],
+['Christmas Day is on December ___.',['25th','1st','14th','31st'],'วันคริสต์มาสคือ 25 ธันวาคม (December 25th)'],
+['🧦 Children hang a ___ for Santa\'s gifts.',['stocking','hat','glove','scarf'],'stocking = ถุงเท้ายาวที่แขวนไว้รอของขวัญ'],
+['⭐ We put a ___ on top of the tree.',['star','cake','shoe','book'],'star = ดาว นิยมวางไว้บนยอดต้นคริสต์มาส'],
+['It is very ___ in winter.',['cold','hot','sweet','loud'],'winter = ฤดูหนาว อากาศ cold = หนาว']],
+reading:{title:'My Christmas',text:`My name is Mali. I live in Thailand. It is not cold here, but I love Christmas!
+
+In December, my family puts up a small tree in the living room. I put a big yellow star on top. My little brother likes the red balls.
+
+On Christmas Eve, we eat pizza and cake. Then we sing songs together. On Christmas morning, I open my gift. It is a pink bag. I am very happy!`,
+qs:[['Where does Mali live?',['In Thailand','In Japan','In England','In Korea'],'ประโยค "I live in Thailand."'],
+['What does Mali put on the tree?',['A yellow star','Red balls','A bell','A pink bag'],'"I put a big yellow star on top." ลูกบอลสีแดงเป็นของที่น้องชายชอบ'],
+['What do they eat on Christmas Eve?',['Pizza and cake','Rice and soup','Cookies and milk','Noodles'],'"On Christmas Eve, we eat pizza and cake."'],
+['What is Mali\'s gift?',['A pink bag','A red ball','A book','A doll'],'"It is a pink bag."'],
+['Is it cold in Thailand at Christmas?',['No, it isn\'t.','Yes, it is very cold.','It snows every day.','The story does not say.'],'"It is not cold here" = ที่นี่ไม่หนาว']]}},
+A2:{th:'พื้นฐาน',desc:'คำกริยาและคำศัพท์ที่ใช้ในเทศกาล',
+vocab:[
+['We ___ the Christmas tree with lights and balls.',['decorate','cook','wash','build'],'decorate = ตกแต่ง'],
+['Each ___ has six sides and falls from the sky.',['snowflake','snowman','sleigh','stocking'],'snowflake = เกล็ดหิมะ มี 6 แฉก'],
+['Santa rides in a ___ pulled by reindeer.',['sleigh','bus','boat','bike'],'sleigh = เลื่อนหิมะ ที่กวางเรนเดียร์ลาก'],
+['We send Christmas ___ to say "Merry Christmas".',['cards','keys','bags','maps'],'Christmas card = การ์ดอวยพรคริสต์มาส'],
+['A sweet stick with red and white stripes is a ___.',['candy cane','gingerbread man','cupcake','cookie jar'],'candy cane = ลูกอมรูปไม้เท้าลายแดงขาว'],
+['The night before Christmas is Christmas ___.',['Eve','Day','Week','Morning'],'Christmas Eve = คืนก่อนวันคริสต์มาส (24 ธ.ค.)'],
+['"Wrap a present" means ___.',['ห่อของขวัญ','แกะของขวัญ','ซื้อของขวัญ','ส่งของขวัญ'],'wrap = ห่อ ส่วน unwrap = แกะ'],
+['Families often have a big Christmas ___ together.',['dinner','homework','exam','meeting'],'Christmas dinner = อาหารค่ำมื้อใหญ่ในวันคริสต์มาส'],
+['Hot chocolate is a ___, sweet drink.',['warm','frozen','sour','salty'],'hot chocolate เป็นเครื่องดื่มอุ่น ๆ = warm'],
+['Children ___ their presents on Christmas morning.',['open','close','cook','wear'],'open presents = เปิด/แกะของขวัญ']],
+reading:{title:'The Christmas Market',text:`Every winter, a Christmas market opens in the old town square near my school. It has more than fifty small wooden stalls. Some stalls sell handmade toys and candles, and others sell food and drinks. My favourite stall sells hot chocolate with marshmallows.
+
+Last Saturday, I went to the market with my best friend, Nina. It was snowing lightly, and the lights on the giant tree looked beautiful. We bought gingerbread cookies and watched children ice skating.
+
+Nina wanted to buy a snow globe for her grandmother, but it was too expensive. In the end, she bought a scarf instead. Before we went home, we took a photo at the photobooth. It is now on my bedroom wall.`,
+qs:[['Where is the Christmas market?',['In the old town square','Inside the school','In a shopping mall','Next to the river'],'"opens in the old town square near my school" ตลาดอยู่ใกล้โรงเรียน ไม่ได้อยู่ในโรงเรียน'],
+['What does the writer\'s favourite stall sell?',['Hot chocolate with marshmallows','Handmade toys','Candles','Gingerbread cookies'],'"My favourite stall sells hot chocolate with marshmallows."'],
+['What was the weather like last Saturday?',['It was snowing lightly.','It was sunny and hot.','It was raining heavily.','It was very windy.'],'"It was snowing lightly" = หิมะตกเบา ๆ'],
+['Why didn\'t Nina buy the snow globe?',['It was too expensive.','It was broken.','It was sold out.','It was too big.'],'"but it was too expensive" = แพงเกินไป'],
+['Where is the photo now?',['On the writer\'s bedroom wall','In Nina\'s bag','At the market','On the Christmas tree'],'"It is now on my bedroom wall."']]}},
+B1:{th:'กลาง',desc:'คำศัพท์บรรยายความรู้สึกและประเพณี',
+vocab:[
+['The market was so ___ that we could hardly move.',['crowded','lonely','silent','cheap'],'crowded = แออัด คนเยอะจนแทบขยับไม่ได้'],
+['A "tradition" is ___.',['a custom passed down over many years','a brand-new invention','a type of Christmas food','a winter sport'],'tradition = ประเพณีที่สืบทอดกันมา'],
+['In Secret Santa, we ___ gifts with our classmates.',['exchange','borrow','steal','return'],'exchange gifts = แลกของขวัญ'],
+['The children were ___ about opening their presents.',['excited','bored','tired','angry'],'be excited about = ตื่นเต้นกับ…'],
+['"Festive" means ___.',['cheerful and suitable for a celebration','very cold and snowy','expensive','quiet and sad'],'festive = บรรยากาศรื่นเริงแบบงานเทศกาล'],
+['Carols are ___.',['traditional Christmas songs','Christmas cakes','winter clothes','small candles'],'carol = เพลงคริสต์มาสแบบดั้งเดิม'],
+['Many people ___ money to charity at Christmas.',['donate','borrow','owe','waste'],'donate = บริจาค (donate money to charity)'],
+['Let\'s ___ the tree before the guests arrive.',['put up','put off','put out','put down'],'put up a tree = ตั้ง/ประดับต้นไม้ ส่วน put off = เลื่อนออกไป'],
+['Gingerbread is flavoured with ___.',['ginger','garlic','lemon','chilli'],'gingerbread ใส่ขิง (ginger) และเครื่องเทศ'],
+['We were ___ to see snow for the first time.',['amazed','annoyed','ashamed','afraid of'],'amazed = ทึ่ง ประหลาดใจในทางดี']],
+reading:{title:'Our First Secret Santa',text:`Secret Santa is a popular way to exchange gifts at schools and offices. Instead of buying presents for everyone, each person picks a name out of a hat and buys a gift for just one person. The fun part is that nobody knows who their "Santa" is until the gifts are opened. Usually, the group agrees on a price limit, such as 200 baht, so that nobody spends too much money.
+
+This year, our class decided to try it for the first time. At first, some students were worried because they didn't know their partner very well. However, our teacher suggested writing a short "wish list" with three things we liked. This made choosing much easier. I picked my classmate Ton, who loves drawing, so I bought him a set of colour pencils.
+
+On the last day before the holiday, we sat in a circle and opened our gifts one by one. Everyone laughed as they tried to guess who their Secret Santa was. It was a simple idea, but it brought our class closer together.`,
+qs:[['How does Secret Santa work?',['Each person buys a gift for only one person.','Everyone buys a gift for everyone.','The teacher buys gifts for the class.','Students make gifts in class.'],'"each person picks a name… and buys a gift for just one person"'],
+['Why does the group agree on a price limit?',['So that nobody spends too much money','So that gifts are more surprising','Because the teacher wants to save money','Because shops are expensive at Christmas'],'"so that nobody spends too much money"'],
+['Why were some students worried at first?',['They didn\'t know their partner very well.','They had no money.','They didn\'t like Ton.','They forgot the date.'],'"because they didn\'t know their partner very well"'],
+['How did the wish list help?',['It made choosing a gift much easier.','It told everyone who their Santa was.','It set the price limit.','It replaced the gifts.'],'"This made choosing much easier."'],
+['What is the writer\'s final opinion?',['It brought the class closer together.','It was too expensive.','It was a waste of time.','Only the teacher enjoyed it.'],'ประโยคสุดท้าย "it brought our class closer together"']]}},
+B2:{th:'กลางค่อนสูง',desc:'คำศัพท์เชิงวิชาการ วัฒนธรรม และการวิเคราะห์',
+vocab:[
+['The town square was ___ with twinkling lights.',['adorned','abandoned','deprived','polluted'],'adorned with = ประดับประดาด้วย'],
+['"Nostalgic" describes a feeling of ___.',['longing for the past','excitement about the future','fear of crowds','physical tiredness'],'nostalgic = คิดถึงวันวาน'],
+['Shops often see a ___ in sales during the holiday season.',['surge','shortage','collapse','deficit'],'surge = การพุ่งขึ้นอย่างรวดเร็ว ยอดขายช่วงเทศกาลมักพุ่งขึ้น'],
+['The charity relies on the ___ of volunteers.',['generosity','greed','jealousy','laziness'],'generosity = ความเอื้อเฟื้อ ใจกว้าง'],
+['Some say Christmas has become too ___, with a focus on buying things.',['commercialised','neglected','ancient','rural'],'commercialised = กลายเป็นเรื่องการค้า'],
+['At midnight, they ___ a toast to the year ahead.',['raised','rose','grew','built'],'raise a toast = ยกแก้วดื่มอวยพร (raise ต้องมีกรรม rise ไม่มี)'],
+['Despite the ___ weather, the parade went ahead.',['inclement','pleasant','mild','sunny'],'inclement weather = อากาศแย่ (despite บอกว่าเป็นอุปสรรค)'],
+['"Goodwill" means ___.',['friendly, helpful feelings towards others','a legal document','a holiday bonus','a type of prayer'],'goodwill = ไมตรีจิต ความปรารถนาดี'],
+['Many families ___ the tradition of decorating the tree together.',['uphold','overthrow','undermine','dismiss'],'uphold a tradition = รักษาไว้ซึ่งประเพณี'],
+['"Yuletide" is an old-fashioned word for ___.',['the Christmas season','New Year\'s Eve','a winter coat','a church bell'],'Yuletide = ช่วงเทศกาลคริสต์มาส (คำเก่า)']],
+reading:{title:'Christmas in a Warm Country',text:`For many people in Europe and North America, Christmas is inseparable from snow, fireplaces and heavy winter coats. Yet for millions of people in the Southern Hemisphere and in tropical countries, the holiday arrives in the middle of a hot summer or a warm dry season. In Australia, for example, families often celebrate with a barbecue in the garden or a picnic on the beach, and it is not unusual to see Santa Claus arriving on a surfboard rather than a sleigh.
+
+In Thailand, where only a small percentage of the population is Christian, Christmas is celebrated less as a religious occasion and more as a festive, commercial event. Shopping centres in Bangkok compete to build the most spectacular light displays, and young people gather to take photos and exchange small gifts.
+
+Some critics argue that this kind of celebration has lost its original meaning. Others, however, believe that traditions naturally change as they travel from one culture to another, and that the core values of Christmas — generosity, kindness and time spent with loved ones — can be shared by anyone, regardless of religion or climate. What seems clear is that the image of a "white Christmas" is only one version of a holiday that is now celebrated in remarkably diverse ways.`,
+qs:[['What is the main idea of the passage?',['Christmas is celebrated in many different ways around the world.','Christmas should only be celebrated in winter.','Australia has the best Christmas traditions.','Shopping centres in Bangkok are too commercial.'],'ใจความหลักอยู่ในประโยคสุดท้าย "celebrated in remarkably diverse ways"'],
+['In paragraph 1, "inseparable from" is closest in meaning to ___.',['closely connected with','far away from','unrelated to','the opposite of'],'inseparable from = แยกไม่ออกจาก ผูกพันใกล้ชิด'],
+['According to the passage, Christmas in Thailand is mainly ___.',['a festive, commercial event','a serious religious holiday','a family barbecue on the beach','celebrated only by tourists'],'"less as a religious occasion and more as a festive, commercial event"'],
+['What do "others" believe?',['Traditions naturally change as they move between cultures.','Christmas has completely lost its meaning.','Only Christians should celebrate Christmas.','Snow is essential to Christmas.'],'"traditions naturally change as they travel from one culture to another"'],
+['Which best describes the writer\'s approach?',['Balanced, presenting different opinions','Strongly against non-religious celebrations','Mocking Australian traditions','Uninterested in the topic'],'ผู้เขียนนำเสนอทั้งฝ่ายวิจารณ์ (Some critics) และอีกฝ่าย (Others) อย่างเป็นกลาง']]}},
+C1:{th:'สูง',desc:'คำศัพท์ขั้นสูง สำนวน และการอ่านเชิงวิเคราะห์',
+vocab:[
+['The festive atmosphere was ___; you could feel it the moment you arrived.',['palpable','negligible','dubious','obsolete'],'palpable = สัมผัสได้ชัดเจน'],
+['Critics argue that consumerism has ___ the true spirit of Christmas.',['eroded','enriched','enhanced','endorsed'],'erode = กัดกร่อน ค่อย ๆ ทำให้เสื่อมลง (critics มองเชิงลบ)'],
+['The ___ of cinnamon and roasted chestnuts filled the air.',['aroma','glimpse','murmur','texture'],'aroma = กลิ่นหอม (filled the air บอกว่าเป็นกลิ่น)'],
+['"Christmas songs are ubiquitous in December." Ubiquitous means ___.',['found everywhere','rarely heard','very old-fashioned','extremely annoying'],'ubiquitous = มีอยู่ทุกหนทุกแห่ง'],
+['The custom of the Christmas tree can be traced ___ to Germany.',['back','off','up','out'],'trace back to = สืบย้อนไปถึง'],
+['"Altruistic" behaviour shows ___.',['selfless concern for others','a desire for profit','a competitive spirit','a lack of care'],'altruistic = เห็นแก่ผู้อื่น ไม่เห็นแก่ตัว'],
+['The village lay ___ in a thick blanket of snow.',['shrouded','stripped','scattered','dispersed'],'shrouded in = ถูกปกคลุมไปด้วย'],
+['Choose the word closest in meaning to "merriment".',['jollity','melancholy','scarcity','solemnity'],'merriment = jollity = ความรื่นเริงสนุกสนาน'],
+['To "splurge" on gifts means to ___.',['spend a lot of money freely','wrap them carefully','return them to the shop','make them by hand'],'splurge = ใช้เงินมือเติบ'],
+['His heartfelt toast struck a ___ chord with the guests.',['poignant','frivolous','vacant','rigid'],'strike a poignant chord = กระทบใจ ซาบซึ้ง']],
+reading:{title:'The Economics of Generosity',text:`Each December, economists revisit a provocative question: is Christmas gift-giving economically wasteful? The argument rests on the notion of "deadweight loss". When we buy something for ourselves, we spend money on items we value at least as much as their price. When someone else buys for us, however, they are merely guessing at our preferences, and the recipient often values the gift at considerably less than it cost. Multiplied across an entire nation, some researchers have suggested, this gap could amount to billions in lost value every year.
+
+Critics, though, contend that this analysis overlooks what makes gifts meaningful in the first place. A present is not merely a transfer of goods; it is a signal of attention, affection and social connection. The time spent choosing, wrapping and presenting a gift carries a symbolic value that a cash transfer cannot replicate. Indeed, many people would feel uncomfortable receiving an envelope of cash from a close friend, precisely because it strips away that sentiment.
+
+Perhaps the most reasonable conclusion is that both perspectives capture part of the truth. Gift-giving may be inefficient in narrow economic terms, yet its social returns — strengthened relationships and a shared sense of occasion — are real, if difficult to measure. The growing popularity of wish lists and gift cards may represent a pragmatic compromise between the two.`,
+qs:[['In the passage, "deadweight loss" refers to ___.',['the value lost when recipients value gifts at less than their cost','the cost of wrapping paper','money spent on parties','the weight of heavy presents'],'ย่อหน้าแรกอธิบายว่าผู้รับให้คุณค่าของขวัญน้อยกว่าราคาที่จ่ายไป'],
+['Why do critics disagree with the economic argument?',['It ignores the symbolic and social value of gifts.','It overestimates how much people spend.','It ignores the cost of shipping.','It is based on outdated prices.'],'"this analysis overlooks what makes gifts meaningful… a signal of attention, affection and social connection"'],
+['According to the passage, why might people feel uncomfortable receiving cash from a close friend?',['It strips away the sentiment behind the gift.','Cash is difficult to spend.','It is usually too little money.','It is considered illegal.'],'"precisely because it strips away that sentiment"'],
+['The phrase "pragmatic compromise" suggests that wish lists and gift cards ___.',['are a practical middle ground between efficiency and meaning','completely solve the problem of waste','are more meaningful than traditional gifts','should replace all forms of gift-giving'],'pragmatic compromise = ทางสายกลางที่ใช้ได้จริงระหว่างสองมุมมอง'],
+['What is the writer\'s overall conclusion?',['Both perspectives are partly correct.','Gift-giving should be abolished.','Economists are completely wrong.','Cash is always the best gift.'],'"both perspectives capture part of the truth"']]}}};
+
+/* ---------- Christmas English Challenge ---------- */
+const LVS=['A1','A2','B1','B2','C1'];let qz=null;
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function speakEN(t){try{const u=new SpeechSynthesisUtterance(String(t).replace(/_{2,}/g,'blank').replace(/[🎄❄️🎁⛄🦌🔔🧦⭐]/gu,''));u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('อุปกรณ์นี้ไม่รองรับเสียงอ่าน')}}
+function qzKey(){return'xmasQuiz:'+(acct||'guest')}
+function starsOf(sc,n){const r=sc/n;return r>=.9?3:r>=.7?2:r>=.5?1:0}
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+let qzOn=false;function qzOpen(){qzOn=true;closeSheets();if(studio)exitStudio();$('#quiz').classList.add('on');qzHome()}
+function qzClose(){qzOn=false;$('#quiz').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}}
+$('#qzClose').onclick=qzClose;$('#qzBack').onclick=qzHome;$('#quizBtn').onclick=qzOpen;
+function qzHome(){qz=null;$('#qzBack').hidden=true;$('#qzTitle').textContent='Christmas English Challenge';const best=store.get(qzKey(),{});const m=$('#qzMain');
+  m.innerHTML=`<p class="qzIntro">เลือกระดับ CEFR แล้วเลือกทำ <b>ข้อสอบคำศัพท์</b> (10 ข้อ) หรือ <b>Reading Passage</b> (บทอ่าน + 5 ข้อ) • ได้ 3 ดาวเมื่อถูก 90% ขึ้นไป • ดาวใหม่ที่ทำได้จะกลายเป็นของขวัญในเกม 🎁</p><div class="lvGrid">`+
+  LVS.map(lv=>{const L=QZ[lv],bv=best[lv+'v']||0,br=best[lv+'r']||0;return`<div class="lv"><span class="tag">${lv}</span><span class="th">${escH(L.th)}</span><small>${escH(L.desc)}</small>
+    <button type="button" class="go" data-lv="${lv}" data-m="v">📖 คำศัพท์ 10 ข้อ <span class="stars">${starStr(bv)}</span></button>
+    <button type="button" class="go" data-lv="${lv}" data-m="r">📰 Reading <span class="stars">${starStr(br)}</span></button></div>`}).join('')+'</div>';
+  m.querySelectorAll('.go').forEach(b=>b.onclick=()=>qzStart(b.dataset.lv,b.dataset.m));m.scrollTop=0}
+function qzStart(lv,mode){const L=QZ[lv],src=mode==='v'?L.vocab:L.reading.qs;
+  qz={lv,mode,i:0,score:0,picks:[],items:src.map(([q,o,ex])=>{const perm=o.map((t,k)=>({t,k})).sort(()=>Math.random()-.5);return{q,opts:perm,ex,ans:perm.findIndex(x=>x.k===0)}})};
+  if(mode==='v')qz.items.sort(()=>Math.random()-.5);$('#qzBack').hidden=false;$('#qzTitle').textContent=`${lv} • ${mode==='v'?'Christmas Vocabulary':'Reading: '+L.reading.title}`;qzQ();sfx(784)}
+function qzQ(){const it=qz.items[qz.i],n=qz.items.length,m=$('#qzMain'),L=QZ[qz.lv];
+  const qhtml=`<div class="qtop"><b>ข้อ ${qz.i+1}/${n}</b><div class="prog"><i style="width:${qz.i/n*100}%"></i></div><b>✔ ${qz.score}</b></div>
+   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><p class="qtext">${escH(it.q)}</p><button type="button" class="spk" id="qzSpk">🔊 ฟัง</button></div>
+   <div class="opts">${it.opts.map((o,k)=>`<button type="button" class="opt" data-k="${k}"><span>${'ABCD'[k]}</span>${escH(o.t)}</button>`).join('')}</div><div id="qzFb"></div><div class="qnav" id="qzNav"></div>`;
+  m.innerHTML=qz.mode==='r'?`<div class="qzBody read"><div class="passage"><h3>${escH(L.reading.title)}<button type="button" class="spk" id="qzRead">🔊 ฟังบทอ่าน</button></h3>${escH(L.reading.text)}</div><div>${qhtml}</div></div>`:`<div class="qzBody">${qhtml}</div>`;
+  $('#qzSpk').onclick=()=>speakEN(it.q);if($('#qzRead'))$('#qzRead').onclick=()=>speakEN(L.reading.text);
+  m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qzPick(+b.dataset.k));if(qz.mode==='v')m.scrollTop=0}
+function qzPick(k){const it=qz.items[qz.i],ok=k===it.ans;qz.picks[qz.i]=k;if(ok)qz.score++;
+  document.querySelectorAll('#qzMain .opt').forEach((b,j)=>{b.disabled=true;if(j===it.ans)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+  $('#qzFb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ ถูกต้อง!':'❌ ยังไม่ถูก'}</b> คำตอบ: <b>${escH(it.opts[it.ans].t)}</b><br>${escH(it.ex)}</div>`;
+  sfx(ok?1046:330,.35,.06);if(ok)react(me,pick(['👏','❤️','🎉']));
+  const last=qz.i===qz.items.length-1;$('#qzNav').innerHTML=`<button type="button" class="btn" id="qzNext">${last?'ดูผลคะแนน 🎉':'ข้อต่อไป ›'}</button>`;$('#qzNext').onclick=()=>{if(last)qzResult();else{qz.i++;qzQ()}};$('#qzNext').focus()}
+function qzResult(){const n=qz.items.length,st=starsOf(qz.score,n),key=qz.lv+qz.mode,best=store.get(qzKey(),{}),old=best[key]||0;
+  let gain=0;if(st>old){gain=st-old;best[key]=st;store.set(qzKey(),best);me.gifts=(me.gifts||0)+gain;$('#meStat').textContent=`ของขวัญที่ได้รับ ${me.gifts}`;saveMe()}
+  if(st>=2){for(let k=0;k<3;k++)setTimeout(firework,k*400);[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>sfx(f,.5,.06),i*140))}
+  const msg=st===3?'ยอดเยี่ยมมาก! Excellent! 🌟':st===2?'เก่งมาก! Great job! ✨':st===1?'ดีแล้ว! ลองอีกครั้งเพื่อเก็บดาวเพิ่มนะ':'ไม่เป็นไร ลองอ่านเฉลยแล้วทำใหม่ได้เลย 💪';
+  feed('English Quiz',`${me.name} ทำ ${qz.lv} ${qz.mode==='v'?'Vocabulary':'Reading'} ได้ ${qz.score}/${n} ${starStr(st)}`,true);
+  const m=$('#qzMain');m.innerHTML=`<div class="res"><p style="margin:0;font-weight:700;color:var(--mute)">${qz.lv} • ${qz.mode==='v'?'Christmas Vocabulary':'Reading Passage'}</p><div class="big">${qz.score} / ${n}</div><div class="stars">${starStr(st)}</div>
+   <p style="font-size:17px;font-weight:700;margin:8px 0">${msg}</p>${gain?`<p style="margin:0">🎁 ได้รับของขวัญ +${gain} (ดาวใหม่)</p>`:''}
+   <div class="qnav" style="max-width:560px;margin:14px auto 0"><button type="button" class="btn" id="qzAgain">ทำอีกครั้ง</button><button type="button" class="btn g" id="qzHomeB">เลือกระดับอื่น</button></div></div>
+   <h3 style="color:var(--rose);margin:18px 0 0">เฉลยทุกข้อ</h3><div class="rv">${qz.items.map((it,i)=>{const p=qz.picks[i],ok=p===it.ans;return`<div class="${ok?'':'w'}"><b>${i+1}. ${escH(it.q)}</b><br>${ok?'✅':'❌ คุณตอบ: '+escH(it.opts[p].t)+' • '}คำตอบ: <b>${escH(it.opts[it.ans].t)}</b><br><span style="color:var(--mute)">${escH(it.ex)}</span></div>`}).join('')}</div>`;
+  $('#qzAgain').onclick=()=>qzStart(qz.lv,qz.mode);$('#qzHomeB').onclick=qzHome;m.scrollTop=0}
+addEventListener('keydown',e=>{if(!$('#quiz').classList.contains('on'))return;if(e.key==='Escape')qzClose();else if(qz&&/^[1-4a-dA-D]$/.test(e.key)&&e.target.tagName!=='INPUT'){const k='1234'.includes(e.key)?+e.key-1:'abcd'.indexOf(e.key.toLowerCase());const b=document.querySelectorAll('#qzMain .opt')[k];if(b&&!b.disabled)b.click()}});
 /* ---------- player accounts ---------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const ACC='xmasAccounts',ADM='xmasAdmin';
