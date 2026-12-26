@@ -144,6 +144,19 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
 #start p{margin:8px 0 16px}
 #start .btn{font-size:18px;min-height:52px}
 #start small{display:block;color:var(--mute);margin-top:10px;font-size:12.5px}
+#start[hidden]{display:none}#start .card{max-height:94vh;overflow:auto;width:min(440px,100%)}
+.tabs2{display:flex;gap:6px;background:#ffe1ea;padding:4px;border-radius:14px;margin:8px 0 10px}.tabs2 button{flex:1;border-radius:11px;padding:8px;font-weight:700;min-height:42px}.tabs2 button.on{background:#fff;color:var(--rose);box-shadow:0 2px 6px #3a0f2a22}
+#authForm{display:grid;gap:9px;text-align:left}#authForm label{display:grid;gap:4px;font-weight:700;font-size:13.5px}#authForm label[hidden]{display:none}
+.msg{color:#c8283c;font-weight:700;font-size:13.5px;min-height:1.3em;margin:0}
+#recent{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 6px}#recent:empty{display:none}
+.chipAcc{background:#fff;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;box-shadow:0 0 0 2px var(--line);min-height:36px}
+#guestGo{margin-top:8px}
+#lock{inset:0;background:#2a0f2ae0;display:none;place-items:center;z-index:25;padding:16px}#lock.on{display:grid}
+#lock .card{padding:22px;width:min(380px,100%);display:grid;gap:10px;text-align:center}
+#lock h2{margin:0;font-size:20px;color:var(--rose)}#lock p{margin:0;font-size:13.5px;color:var(--mute)}#lock input[hidden]{display:none}
+#me .lo{display:block;font-size:11.5px;color:var(--pk);font-weight:700;padding:0;margin-top:1px;text-decoration:underline}
+.admBar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e9f8ee;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-weight:700;font-size:13.5px;color:#1f6a42}
+.admBar button{background:#fff;border-radius:10px;padding:5px 12px;font-size:12.5px;font-weight:700;min-height:36px;box-shadow:inset 0 0 0 2px #bfe6cc}
 @media(max-width:1100px){#cmd{left:250px;right:14px;bottom:88px}#acts{width:200px}}
 @media(max-width:760px){
  #logo{left:8px;top:6px;text-align:left}#logo .s{font-size:22px;-webkit-text-stroke:4px #fff}#logo .p{font-size:13px;padding:0 10px 2px}
@@ -181,7 +194,7 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
 <div class="ui" id="count"></div>
 <div class="ui" id="flash"></div>
 
-<div class="ui ctl" id="me"><div class="av" id="meAv">🎅</div><div class="nm"><span id="meName"></span><small id="meStat">ของขวัญที่ได้รับ 0</small></div></div>
+<div class="ui ctl" id="me"><div class="av" id="meAv">🎅</div><div class="nm"><span id="meName"></span><small id="meStat">ของขวัญที่ได้รับ 0</small><button class="lo" id="logoutBtn" type="button">ออกจากระบบ</button></div></div>
 <div class="ui ctl" id="cmd">
   <div id="chips"></div>
   <form id="cmdForm" class="frost" autocomplete="off">
@@ -202,7 +215,7 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
 <section class="ui ctl frost sheet" id="sh-dress">
   <header><h2>แต่งตัวละคร</h2><button data-x aria-label="ปิด">×</button></header>
   <div class="bd">
-    <h3>ชื่อ</h3><input class="field" id="pName" maxlength="14">
+    <h3>ชื่อ</h3><input class="field" id="pName" maxlength="14"><p class="note" id="pNameNote"></p><p style="margin:8px 0 0"><button type="button" class="btn g" id="logoutBtn2">ออกจากระบบ / เปลี่ยนผู้เล่น</button></p>
     <h3>เพศ</h3><div class="seg" id="gender"></div>
     <h3>หน้าตา</h3><div class="seg" id="faceSel"></div>
     <h3>สีผิว</h3><div class="sw" id="skin"></div>
@@ -237,6 +250,7 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
 <section class="ui ctl frost sheet" id="sh-admin">
   <header><h2>ตั้งค่า / แอดมิน</h2><button data-x aria-label="ปิด">×</button></header>
   <div class="bd">
+    <div class="admBar"><span>🔓 โหมดแอดมิน</span><span style="display:flex;gap:6px"><button type="button" id="aPwd">เปลี่ยนรหัส</button><button type="button" id="aLock">ล็อก</button></span></div>
     <h3>ข้อความใต้โลโก้</h3><input class="field" id="aTitle" maxlength="30" value="Online LIVE">
     <div class="row"><label for="aNpc">NPC เดินเล่น</label><input type="range" id="aNpc" min="0" max="16" value="10"></div>
     <div class="row"><label for="aSnow">หิมะตก</label><input type="range" id="aSnow" min="0" max="100" value="70"></div>
@@ -249,6 +263,7 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
       <button class="btn g" id="aClear">ล้างคำอวยพรและของตกแต่ง</button>
       <button class="btn g" id="aObs">โหมด OBS (ซ่อนแผงควบคุม)</button>
     </p>
+    <h3>บัญชีผู้เล่นในเครื่องนี้</h3><div id="accList"></div>
     <p class="note">โหมด OBS: กด H เพื่อแสดงแผงอีกครั้ง • คอมเมนต์ในหน้านี้เป็นการจำลอง การเชื่อม TikTok/Facebook LIVE จริงต้องใช้เซิร์ฟเวอร์ใน Phase ถัดไป</p>
   </div>
 </section>
@@ -286,9 +301,27 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
 
 <div class="ui" id="start"><div class="card frost">
   <div class="s">Christmas Market</div>
-  <p>แต่งตัวชิบิสุดน่ารัก เที่ยวตลาดหิมะ ดื่มโกโก้กับแฟนหรือเพื่อนรัก แต่งต้นคริสต์มาส เล่นสเก็ต และถ่ายรูปคู่ที่ Photobooth</p>
-  <button class="btn" id="go">เข้าสู่ตลาดคริสต์มาส ♥</button>
-  <small>เล่นในเบราว์เซอร์ • ช่องคอมเมนต์ใช้ทดสอบคำสั่งผู้ชม LIVE</small>
+  <p>แต่งตัวชิบิสุดน่ารัก เที่ยวตลาดหิมะ แต่งต้นคริสต์มาส ดูหนัง และถ่ายรูปคู่ที่ Photobooth</p>
+  <div class="tabs2" role="tablist"><button type="button" id="tLogin" class="on">เข้าสู่ระบบ</button><button type="button" id="tReg">สมัครผู้เล่นใหม่</button></div>
+  <form id="authForm" autocomplete="on">
+    <label>ชื่อผู้เล่น<input class="field" id="aName" maxlength="14" autocomplete="username" placeholder="เช่น Peachy"></label>
+    <label>รหัส PIN (ตัวเลข 4–6 หลัก)<input class="field" id="aPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••"></label>
+    <label id="aPin2Row" hidden>ยืนยันรหัส PIN อีกครั้ง<input class="field" id="aPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••"></label>
+    <p class="msg" id="authMsg" role="alert"></p>
+    <button class="btn" id="authGo">เข้าสู่ตลาดคริสต์มาส ♥</button>
+  </form>
+  <div id="recent"></div>
+  <button type="button" class="btn g" id="guestGo">เล่นแบบผู้เยี่ยมชม (ไม่บันทึกข้อมูล)</button>
+  <small>บัญชีผู้เล่นเก็บไว้ในเบราว์เซอร์ของเครื่องนี้ ชุด ต้นไม้ และของขวัญจะจำแยกตามแต่ละคน</small>
+</div></div>
+<div class="ui" id="lock" role="dialog" aria-modal="true"><div class="card frost">
+  <h2 id="lkTitle">🔒 ใส่รหัสแอดมิน</h2><p id="lkSub"></p>
+  <form id="lkForm" style="display:grid;gap:8px">
+    <input class="field" id="lkPass" type="password" autocomplete="current-password" placeholder="รหัสแอดมิน" aria-label="รหัสแอดมิน">
+    <input class="field" id="lkPass2" type="password" autocomplete="new-password" placeholder="ยืนยันรหัสอีกครั้ง" aria-label="ยืนยันรหัสแอดมิน" hidden>
+    <p class="msg" id="lkMsg" role="alert"></p>
+    <button class="btn">ยืนยัน</button><button type="button" class="btn g" id="lkCancel">ยกเลิก</button>
+  </form>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -399,7 +432,7 @@ function envR(h){let m=0;LAY.forEach(([r,ht,y])=>{const top=y+ht/2,bot=y-ht/2;if
 function gift(s,col){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(s*2,s*2,s*2),mat(col||pick([0xe0456f,0xffc2d4,0xf3c35b,0xd62f55,0xfff1e0])));g.add(b);
   const r1=new THREE.Mesh(new THREE.BoxGeometry(s*2.04,s*2.04,s*.4),mat(0xffffff));g.add(r1);const r2=r1.clone();r2.rotation.y=Math.PI/2;g.add(r2);const bw=bow(0xd62f55,s*1.4);bw.position.y=s*1.1;g.add(bw);return g}
 /* ===== decorations core ===== */
-var studio=false;
+var studio=false,acct=null;
 const decoG=new THREE.Group();tree.add(decoG);let decos=[];
 const GLIT=canvasTex(64,64,(x,w,h)=>{x.fillStyle='#aaa';x.fillRect(0,0,w,h);for(let i=0;i<600;i++){const v=R(140,255)|0;x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(R(0,w),R(0,h),2,2)}});
 const DMC={};
@@ -483,8 +516,9 @@ let undoStack=[];
 function serialize(){return{TS:JSON.parse(JSON.stringify(TS)),D:decos.map(o=>o.userData.d)}}
 function snapUndo(){undoStack.push(JSON.stringify(serialize()));if(undoStack.length>40)undoStack.shift()}
 function restoreTree(S){const t=S.TS;Object.assign(TS,t);TS.lights=Object.assign({},t.lights);TS.gar=Object.assign({},t.gar);rebuildTree();clearDecos();S.D.forEach(d=>addDeco(d,false));syncStudio()}
-function saveTree(quiet){try{localStorage.setItem('xmasTree1',JSON.stringify(serialize()));if(!quiet)toast('💾 บันทึกแบบต้นไม้แล้ว')}catch(e){if(!quiet)toast('บันทึกไม่ได้ในเบราว์เซอร์นี้')}}
-function loadTree(quiet){try{const v=localStorage.getItem('xmasTree1');if(!v){if(!quiet)toast('ยังไม่มีแบบที่บันทึกไว้');return false}if(!quiet)snapUndo();restoreTree(JSON.parse(v));if(!quiet)toast('📂 โหลดแบบต้นไม้แล้ว');return true}catch(e){return false}}
+function treeKey(){return acct?'xmasTree1:'+acct:'xmasTree1'}
+function saveTree(quiet){try{localStorage.setItem(treeKey(),JSON.stringify(serialize()));if(!quiet)toast('💾 บันทึกแบบต้นไม้แล้ว')}catch(e){if(!quiet)toast('บันทึกไม่ได้ในเบราว์เซอร์นี้')}}
+function loadTree(quiet){try{const v=localStorage.getItem(treeKey());if(!v){if(!quiet)toast('ยังไม่มีแบบที่บันทึกไว้');return false}if(!quiet)snapUndo();restoreTree(JSON.parse(v));if(!quiet)toast('📂 โหลดแบบต้นไม้แล้ว');return true}catch(e){return false}}
 function addOrnament(a){const h=R(1.3,6.8),r=envR(h)+.12,T=THEMES[TS.theme]||THEMES.pink;addDeco({k:pick(['ball','ball','ball','bow','star','bell','heart']),c:pick(T.cols),s:+R(.9,1.2).toFixed(2),f:pick(['gloss','glitter']),p:[+(Math.cos(a)*r).toFixed(3),+h.toFixed(3),+(Math.sin(a)*r).toFixed(3)]})}
 const wishCards=[];
 function addWishCard(text,a){const s=label(text.length>16?text.slice(0,15)+'…':text,{bg:'rgba(255,246,249,.96)',fg:'#b9284a',px:34,h:.32,ring:'#f4b9cc'});const h=R(1.8,6),r=envR(h)+.28;
@@ -794,7 +828,7 @@ const randLook=()=>({gender:pick(['f','f','m','m','n']),skin:pick(SKINS),hair:pi
 let me;try{const s=JSON.parse(localStorage.getItem('xmasMe2')||'null');if(s&&s.o)me=new Char(s.name,s.o,'me')}catch(e){}
 if(!me)me=new Char('ฉัน',{gender:'f',skin:SKINS[0],hair:HAIRS[1],outfit:'pink',costume:null,happy:false},'me');
 me.p.set(0,0,8);
-function saveMe(){try{localStorage.setItem('xmasMe2',JSON.stringify({name:me.name,o:me.o}))}catch(e){}$('#meName').textContent=me.name;$('#meAv').textContent=me.o.costume?'🎅':'🧣'}
+function saveMe(){if(acct){const A=accounts();if(A[acct]){A[acct].o=me.o;A[acct].gifts=me.gifts||0;store.set(ACC,A)}}$('#meName').textContent=me.name;$('#meAv').textContent=me.o.costume?'🎅':'🧣'}
 
 const NPCN=['มิ้นท์','พลอย','เนย','ต้น','แบงค์','ฟ้า','พิม','แก้ว','เจน','บีม','น้ำ','เต้','ใบเฟิร์น','ข้าวหอม','ปั้น','โบ'];
 const npcs=[];
@@ -820,7 +854,7 @@ function actDecorate(c){busy(c);const a=R(0,TAU);c.goto(Math.cos(a)*4.6,Math.sin
 function actWish(c,text){busy(c);const a=R(0,TAU);c.goto(Math.cos(a)*4.8,Math.sin(a)*4.8,()=>{c.face(0,0);addWishCard(text,a);sparkle(c.p,0xffffff);sfx(1318);showWish(c.name,text);focus(c,5);busy(c,false)})}
 function actWander(c){busy(c,false);const a=R(0,TAU),d=R(6,22);c.goto(Math.cos(a)*d,Math.sin(a)*d,()=>c.say(pick(['สวยจัง!','ไฟวิบวับเลย','หิมะตกแล้ว~'])))}
 function actGift(c,t){busy(c);if(!t||t===c){c.goto(R(-2,2),4.7,()=>{dropGift(c.p,V(R(-2,2),0,3.9));c.say('วางของขวัญใต้ต้นไม้');busy(c,false)});return}
-  if(t.sit)standUp(t);c.goto(t.p.x+R(-.9,.9),t.p.z+1,()=>{c.face(t.p.x,t.p.z);c.say(`ของขวัญให้ ${t.name} 🎁`);dropGift(c.p,t.p,()=>{t.say('ขอบคุณมากนะ! 💝');hearts(t.p);sfx(988);t.gifts++;if(t===me)$('#meStat').textContent=`ของขวัญที่ได้รับ ${me.gifts}`});focus(c,5);busy(c,false)})}
+  if(t.sit)standUp(t);c.goto(t.p.x+R(-.9,.9),t.p.z+1,()=>{c.face(t.p.x,t.p.z);c.say(`ของขวัญให้ ${t.name} 🎁`);dropGift(c.p,t.p,()=>{t.say('ขอบคุณมากนะ! 💝');hearts(t.p);sfx(988);t.gifts++;if(t===me){$('#meStat').textContent=`ของขวัญที่ได้รับ ${me.gifts}`;saveMe()}});focus(c,5);busy(c,false)})}
 function dropGift(a,b,cb){const box=gift(.25);scene.add(box);const s=V(a.x,1.2,a.z),e=V(b.x,.25,b.z);
   tweens.push({t:0,d:1.1,f:k=>{box.position.lerpVectors(s,e,k);box.position.y+=Math.sin(k*Math.PI)*2;box.rotation.y=k*6},end:()=>{cb&&cb();setTimeout(()=>scene.remove(box),6000)}})}
 function actSnow(c){busy(c);c.goto(SNOWPLAY.x+R(-3,3),SNOWPLAY.z+R(-2,2),()=>{c.say('ปั้นตุ๊กตาหิมะกัน! ⛄');growSnowman(c);focus(c,4);setTimeout(()=>busy(c,false),2300)})}
@@ -977,14 +1011,14 @@ function syncDress(){const o=me.o;$('#pName').value=me.name;const re=()=>{me.reb
   swatches($('#hair'),HAIRS,o.hair,c=>{o.hair=c;re()});
   tiles($('#outfits'),Object.entries(OUTFITS).map(([k,v])=>[k,v.n,v.main]),o.costume?null:o.outfit,k=>actDress(me,k));
   tiles($('#costumes'),Object.entries(COSTUMES).map(([k,v])=>[k,v.n,v.main]),o.costume,k=>actDress(me,k))}
-$('#pName').onchange=e=>{const v=e.target.value.trim().slice(0,14);if(v&&!byName(v)){me.name=v;me.setLabel();saveMe()}else e.target.value=me.name};
+$('#pName').onchange=e=>{if(acct){e.target.value=me.name;return}const v=e.target.value.trim().slice(0,14);if(v&&!byName(v)){me.name=v;me.setLabel();saveMe()}else e.target.value=me.name};
 function renderFriends(){const el=$('#flist');el.innerHTML='';chars.filter(c=>c!==me).sort((a,b)=>(a.kind==='npc')-(b.kind==='npc')).forEach(c=>{const r=document.createElement('div');r.className='fr';
   const n=document.createElement('b');n.textContent=(c.kind==='viewer'?'🔴 ':'')+c.name;r.appendChild(n);
   [['🎁',()=>actGift(me,c)],['📷 คู่',()=>actPhoto(me,c)],['💕 นั่ง',()=>actBench(me,c)],['🎬',()=>actCinema(me,c)]].forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;r.appendChild(b)});el.appendChild(r)})}
 
 /* sheets */
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));document.querySelectorAll('[data-s]').forEach(x=>x.classList.remove('on'))}
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id='#sh-'+b.dataset.s,on=$(id).classList.contains('on');closeSheets();if(!on){$(id).classList.add('on');document.querySelectorAll(`[data-s=${b.dataset.s}]`).forEach(x=>x.classList.add('on'));if(b.dataset.s==='friends')renderFriends()}});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(b.dataset.s==='admin'&&!adminOn){openLock(()=>b.click());return}if(b.dataset.s==='admin')renderAccs();const id='#sh-'+b.dataset.s,on=$(id).classList.contains('on');closeSheets();if(!on){$(id).classList.add('on');document.querySelectorAll(`[data-s=${b.dataset.s}]`).forEach(x=>x.classList.add('on'));if(b.dataset.s==='friends')renderFriends()}});
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeSheets);
 function openSheet(n){closeSheets();$('#sh-'+n).classList.add('on');if(n==='cinema'){renderMovies();updNow()}}
 function renderMovies(){const g=$('#movieGrid');if(!g)return;g.innerHTML='';MOVIES.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='tile'+(i===movieI?' on':'');b.textContent=(i===movieI?'▶ ':'')+m.th;b.onclick=()=>setMovie(i);g.appendChild(b)})}
@@ -1156,7 +1190,70 @@ setNpc(10);syncDress();saveMe();renderAlbum();updCount();
 feed('ระบบ','ยินดีต้อนรับสู่ตลาดคริสต์มาส! ผู้ชมจำลองกำลังพิมพ์คำสั่งเพื่อทดสอบ',true);
 camera.position.set(0,12,30);
 frame();
-$('#go').onclick=()=>{$('#start').remove();try{ac=new (window.AudioContext||window.webkitAudioContext)();music(true)}catch(e){}toast('แตะพื้นเพื่อเดิน • ลากเพื่อหมุนกล้อง • กด “แต่งตัว” เพื่อเลือกชุด')};
+/* ---------- player accounts ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const ACC='xmasAccounts',ADM='xmasAdmin';
+function accounts(){return store.get(ACC,{})}
+async function sha(t){if(window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  let h1=0x811c9dc5,h2=0x1234567;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2654435761)}return'f'+(h1>>>0).toString(16)+(h2>>>0).toString(16)}
+const rndSalt=()=>{const a=new Uint8Array(12);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
+let authMode='login',fails=0,lockUntil=0;
+function setAuthMode(m){authMode=m;$('#tLogin').classList.toggle('on',m==='login');$('#tReg').classList.toggle('on',m==='reg');$('#aPin2Row').hidden=m!=='reg';$('#aPin').autocomplete=m==='reg'?'new-password':'current-password';
+  $('#authGo').textContent=m==='reg'?'สมัครและเข้าเล่น ♥':'เข้าสู่ตลาดคริสต์มาส ♥';$('#authMsg').textContent=''}
+function renderRecent(){const list=Object.values(accounts()).sort((a,b)=>(b.last||0)-(a.last||0)).slice(0,6),el=$('#recent');el.innerHTML='';
+  list.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='chipAcc';b.textContent='👤 '+r.name;b.onclick=()=>{setAuthMode('login');$('#aName').value=r.name;$('#aPin').value='';$('#aPin').focus()};el.appendChild(b)});
+  setAuthMode(list.length?'login':'reg')}
+$('#tLogin').onclick=()=>setAuthMode('login');$('#tReg').onclick=()=>setAuthMode('reg');
+$('#authForm').onsubmit=async e=>{e.preventDefault();const msg=$('#authMsg'),name=$('#aName').value.trim().replace(/\s+/g,' ').slice(0,14),pin=$('#aPin').value.trim();
+  if(Date.now()<lockUntil){msg.textContent=`ใส่รหัสผิดหลายครั้ง รออีก ${Math.ceil((lockUntil-Date.now())/1000)} วินาที`;return}
+  if(name.length<2){msg.textContent='ตั้งชื่อผู้เล่นอย่างน้อย 2 ตัวอักษร';return}
+  if(!/^\d{4,6}$/.test(pin)){msg.textContent='รหัส PIN ต้องเป็นตัวเลข 4–6 หลัก';return}
+  const A=accounts(),k=name.toLowerCase();
+  if(authMode==='reg'){
+    if(A[k]){msg.textContent='ชื่อนี้มีผู้ใช้แล้ว กด “เข้าสู่ระบบ” หรือใช้ชื่ออื่น';return}
+    if(pin!==$('#aPin2').value.trim()){msg.textContent='รหัส PIN สองช่องไม่ตรงกัน';return}
+    if(NPCN.includes(name)||BOTN.includes(name)){msg.textContent='ชื่อนี้ซ้ำกับตัวละครในเกม ลองชื่ออื่นนะ';return}
+    const salt=rndSalt();A[k]={name,salt,hash:await sha(salt+pin),o:JSON.parse(JSON.stringify(me.o)),gifts:0,created:Date.now(),last:Date.now()};
+    if(!store.set(ACC,A)){msg.textContent='เบราว์เซอร์นี้บันทึกข้อมูลไม่ได้ ลองเล่นแบบผู้เยี่ยมชม';return}enterGame(A[k],true);return}
+  const r=A[k];if(!r){msg.textContent='ไม่พบชื่อนี้ในเครื่องนี้ กด “สมัครผู้เล่นใหม่”';return}
+  if(await sha(r.salt+pin)!==r.hash){if(++fails>=5){lockUntil=Date.now()+30000;fails=0}msg.textContent='รหัส PIN ไม่ถูกต้อง';return}
+  fails=0;r.last=Date.now();store.set(ACC,A);enterGame(r,false)};
+$('#guestGo').onclick=()=>enterGame(null,false);
+function enterGame(rec,isNew){acct=rec?rec.name.toLowerCase():null;const old=byName(rec?rec.name:'');if(old&&old!==me){if(npcs.includes(old))npcs.splice(npcs.indexOf(old),1);old.remove()}
+  me.name=rec?rec.name:'ผู้เยี่ยมชม'+(100+Math.random()*900|0);if(rec&&rec.o)me.o=JSON.parse(JSON.stringify(rec.o));me.gifts=rec?rec.gifts||0:0;me.setLabel();me.rebuild();
+  if(rec)loadTree(true);$('#pName').readOnly=!!rec;$('#pNameNote').textContent=rec?'ชื่อนี้ผูกกับบัญชีของคุณ':'โหมดผู้เยี่ยมชม: เปลี่ยนชื่อได้ แต่ข้อมูลจะไม่ถูกบันทึก';
+  saveMe();syncDress();$('#meStat').textContent=`ของขวัญที่ได้รับ ${me.gifts}`;updCount();
+  $('#start').hidden=true;$('#aPin').value=$('#aPin2').value='';
+  if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();music(true)}catch(e){}}
+  toast(rec?(isNew?`สมัครเรียบร้อย ยินดีต้อนรับ ${rec.name} ✨`:`ยินดีต้อนรับกลับมา ${rec.name} ♥`):'โหมดผู้เยี่ยมชม — ชุดและต้นไม้จะไม่ถูกบันทึก');
+  feed('ระบบ',`${me.name} เข้าสู่ตลาดคริสต์มาส`,true)}
+function logout(){if(studio)exitStudio();saveMe();if(acct)saveTree(true);stopTour();closeSheets();adminOn=false;acct=null;renderRecent();$('#authMsg').textContent='';$('#start').hidden=false;setTimeout(()=>$('#aPin').focus(),50)}
+$('#logoutBtn').onclick=logout;$('#logoutBtn2').onclick=logout;
+/* ---------- admin passcode ---------- */
+let adminOn=false,admFails=0,admLockUntil=0,lockCb=null,admSetting=false;
+function openLock(cb,set){lockCb=cb;const has=!!store.get(ADM,null);admSetting=!!set||!has;
+  $('#lkTitle').textContent=set?'🔐 ตั้งรหัสแอดมินใหม่':has?'🔒 ใส่รหัสแอดมิน':'🔐 ตั้งรหัสแอดมินครั้งแรก';
+  $('#lkSub').textContent=admSetting?'อย่างน้อย 6 ตัวอักษร ใช้ปลดล็อกหน้าตั้งค่า โหมด OBS และการจัดการผู้เล่น':'หน้าตั้งค่าใช้ได้เฉพาะแอดมิน';
+  $('#lkPass2').hidden=!admSetting;$('#lkPass').autocomplete=admSetting?'new-password':'current-password';$('#lkMsg').textContent='';$('#lkPass').value=$('#lkPass2').value='';$('#lock').classList.add('on');setTimeout(()=>$('#lkPass').focus(),50)}
+function closeLock(){$('#lock').classList.remove('on')}
+$('#lkCancel').onclick=()=>{closeLock();lockCb=null};
+$('#lkForm').onsubmit=async e=>{e.preventDefault();const p=$('#lkPass').value,m=$('#lkMsg');
+  if(Date.now()<admLockUntil){m.textContent=`ใส่ผิดหลายครั้ง รออีก ${Math.ceil((admLockUntil-Date.now())/1000)} วินาที`;return}
+  if(admSetting){if(p.length<6){m.textContent='รหัสต้องยาวอย่างน้อย 6 ตัวอักษร';return}if(p!==$('#lkPass2').value){m.textContent='รหัสสองช่องไม่ตรงกัน';return}
+    const salt=rndSalt();store.set(ADM,{salt,hash:await sha(salt+p)});adminOn=true;closeLock();toast('🔐 บันทึกรหัสแอดมินแล้ว');const cb=lockCb;lockCb=null;cb&&cb();return}
+  const rec=store.get(ADM,null);if(await sha(rec.salt+p)!==rec.hash){if(++admFails>=5){admLockUntil=Date.now()+60000;admFails=0}m.textContent='รหัสแอดมินไม่ถูกต้อง';$('#lkPass').select();return}
+  admFails=0;adminOn=true;closeLock();toast('🔓 เข้าสู่โหมดแอดมิน');const cb=lockCb;lockCb=null;cb&&cb()};
+$('#aLock').onclick=()=>{adminOn=false;closeSheets();toast('🔒 ล็อกโหมดแอดมินแล้ว')};
+$('#aPwd').onclick=()=>openLock(null,true);
+function renderAccs(){const el=$('#accList');el.innerHTML='';const A=accounts(),keys=Object.keys(A);
+  if(!keys.length){el.innerHTML='<p class="note">ยังไม่มีผู้เล่นสมัครในเครื่องนี้</p>';return}
+  keys.sort((a,b)=>(A[b].last||0)-(A[a].last||0)).forEach(k=>{const r=A[k],row=document.createElement('div');row.className='fr';const n=document.createElement('b');n.textContent=(k===acct?'⭐ ':'👤 ')+r.name;row.appendChild(n);
+    const act=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{armed=false;b.textContent=t},3000);return}f()};row.appendChild(b)};
+    act('รีเซ็ต PIN เป็น 0000',async()=>{const A2=accounts();A2[k].salt=rndSalt();A2[k].hash=await sha(A2[k].salt+'0000');store.set(ACC,A2);toast(`รีเซ็ต PIN ของ ${r.name} เป็น 0000 แล้ว`);renderAccs()});
+    if(k!==acct)act('ลบบัญชี',()=>{const A2=accounts();delete A2[k];store.set(ACC,A2);store.del('xmasTree1:'+k);toast(`ลบบัญชี ${r.name} แล้ว`);renderAccs()});
+    el.appendChild(row)})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#lock').classList.contains('on'))closeLock()});
+renderRecent();setTimeout(()=>{if(!$('#start').hidden)($('#aName').value?$('#aPin'):$('#aName')).focus()},300);
 }
 </script>
 </body>
