@@ -1,0 +1,9 @@
+{
+  "name": "christmas-market-online-live",
+  "version": "1.0.0",
+  "description": "Christmas Market Online LIVE — 3D chibi Christmas market game by Kru Peach Son Tech",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}
