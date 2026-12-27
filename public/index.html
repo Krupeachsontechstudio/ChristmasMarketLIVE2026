@@ -101,6 +101,12 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
 .res{text-align:center;padding:10px 0}.res .big{font:400 64px/1.1 Pacifico;color:#c8396a}.res .stars{font-size:36px;letter-spacing:6px}
 .rv{display:grid;gap:8px;margin-top:14px;text-align:left}.rv div{background:#fff;border-radius:12px;padding:9px 12px;box-shadow:inset 0 0 0 2px #fbd9e4;font-size:14px}.rv .w{box-shadow:inset 0 0 0 2px #f4a3b5}
 @media(max-width:760px){.qzBody.read{grid-template-columns:1fr}.passage{max-height:34vh;font-size:15px}#quiz{padding:6px}#quiz .qcard{height:96vh}#qzMain{padding:12px}}
+.phSec{margin:12px 0 6px;font-size:13.5px;font-weight:700;color:var(--rose);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#3ac36a;box-shadow:0 0 0 3px #3ac36a33;flex:none}.dot.npc{background:#c9b3bd;box-shadow:none}
+.phRow{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:14px;padding:8px 10px;margin-bottom:6px;box-shadow:inset 0 0 0 2px #fbd9e4;text-align:left;min-height:48px;font-weight:700}
+.phRow small{color:var(--mute);font-weight:500;display:block;font-size:12px}.phRow .ck{margin-left:auto;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #f4b9cc;display:grid;place-items:center;color:#fff;flex:none}
+.phRow[aria-pressed=true]{background:#ffeef4;box-shadow:inset 0 0 0 2px var(--pk)}.phRow[aria-pressed=true] .ck{background:var(--pk);box-shadow:none}.phRow[aria-pressed=true] .ck::after{content:'✓'}
+.phRow:disabled{opacity:.45}
 /* toast & wish */
 #toast{top:clamp(86px,9vw,96px);left:50%;transform:translateX(-50%);padding:8px 20px;font-weight:700;opacity:0;transition:.4s;pointer-events:none;text-align:center;max-width:60vw}
 #toast.on{opacity:1}
@@ -267,6 +273,18 @@ body.studio #feed{left:14px;right:auto;top:96px;width:min(260px,36vw)}
     <div style="display:grid;gap:6px"><button class="btn" id="cSolo">🎟 ซื้อตั๋ว แล้วนั่งดูคนเดียว</button><button class="btn" id="cLove">💕 ชวนเพื่อนนั่งเลิฟซีทด้วยกัน</button><button class="btn g" id="cCam">🎥 ดูจากมุมโรงหนัง</button></div>
     <h3>รีแอคชันระหว่างดู</h3><div class="seg" id="reactRow"></div>
     <p class="note">ผู้ชมพิมพ์ได้: ดูหนัง @ชื่อ • ปรบมือ • หัวเราะ • ส่งหัวใจ • ว้าว • ขอหนัง เพนกวิน</p>
+  </div>
+</section>
+<section class="ui ctl frost sheet" id="sh-photo">
+  <header><h2>📸 ถ่ายรูปกับเพื่อน</h2><button data-x aria-label="ปิด">×</button></header>
+  <div class="bd">
+    <input class="field" id="phSearch" placeholder="ค้นหาชื่อเพื่อน…" aria-label="ค้นหาชื่อเพื่อน">
+    <p class="note" id="phPicked" style="margin:8px 0 4px"></p>
+    <div id="phList"></div>
+    <div style="display:grid;gap:6px;margin-top:10px;position:sticky;bottom:-18px;background:linear-gradient(transparent,#fff3f7 22%);padding:14px 0 6px">
+      <button type="button" class="btn" id="phGo">📸 ไปถ่ายที่ Photobooth</button>
+      <div style="display:flex;gap:6px"><button type="button" class="btn g" id="phSolo">ถ่ายคนเดียว</button><button type="button" class="btn g" id="phView">ถ่ายมุมกล้องนี้</button></div>
+    </div>
   </div>
 </section>
 <section class="ui ctl frost sheet" id="sh-friends">
@@ -868,7 +886,7 @@ const NPCN=['มิ้นท์','พลอย','เนย','ต้น','แบ�
 const npcs=[];
 function setNpc(n){while(npcs.length<n){const c=new Char(NPCN[npcs.length%NPCN.length],randLook(),'npc');const a=R(0,TAU),r=R(6,22);c.p.set(Math.cos(a)*r,0,Math.sin(a)*r);npcs.push(c)}while(npcs.length>n)npcs.pop().remove();updCount()}
 function spawnViewer(name){const c=new Char(name.slice(0,14),randLook(),'viewer');const a=R(0,TAU);c.p.set(Math.cos(a)*19,0,Math.sin(a)*19);c.goto(Math.cos(a)*12,Math.sin(a)*12);c.say('สวัสดีค่า~ 👋');sfx(880);toast(`${c.name} เข้าร่วมตลาดคริสต์มาส!`);updCount();return c}
-function updCount(){$('#cnt').textContent=`ผู้เล่น ${chars.filter(c=>c.kind!=='npc').length}`;if($('#sh-friends').classList.contains('on'))renderFriends()}
+function updCount(){$('#cnt').textContent=`ผู้เล่น ${chars.filter(c=>c.kind!=='npc').length}`;if($('#sh-friends').classList.contains('on'))renderFriends();if($('#sh-photo')&&$('#sh-photo').classList.contains('on'))renderPhoto()}
 
 /* ---------- tweens, effects ---------- */
 const tweens=[];
@@ -934,8 +952,9 @@ async function tour(){const id=++tourId,ok=()=>tourOn&&tourId===id;busy(me,false
   for(let i=0;ok();i=(i+1)%steps.length)await steps[i]()}
 $('#tourBtn').onclick=()=>{if(tourOn){stopTour();return}tourOn=true;$('#tourBtn').classList.add('on');toast('🚶 เริ่มเที่ยวงานอัตโนมัติ — กดอีกครั้งหรือเดินเองเพื่อหยุด');tour()};
 let photoBusy=false;
-function actPhoto(c,other){if(photoBusy){c.say('รอคิวถ่ายรูปนะ');return}photoBusy=true;const grp=[c];if(other&&other!==c)grp.push(other);
-  const near=chars.filter(x=>!grp.includes(x)&&x.kind!=='npc'&&x.p.distanceTo(BOOTH)<6).slice(0,2);grp.push(...near);
+function actPhoto(c,other){if(photoBusy){c.say('รอคิวถ่ายรูปนะ');if(c===me)toast('Photobooth กำลังมีคนถ่ายอยู่ รอสักครู่นะ');return}photoBusy=true;const grp=[c];
+  if(Array.isArray(other)){other.forEach(o=>{if(o&&o!==c&&chars.includes(o)&&!grp.includes(o)&&grp.length<4)grp.push(o)})}
+  else{if(other&&other!==c)grp.push(other);const near=chars.filter(x=>!grp.includes(x)&&x.kind!=='npc'&&x.p.distanceTo(BOOTH)<6).slice(0,2);grp.push(...near)}
   const xs=grp.length===1?[0]:grp.length===2?[-.72,.72]:grp.map((_,i)=>-1.4+i*2.8/(grp.length-1));let arrived=0;
   if(grp.includes(me))toast(`📸 Photobooth: ${grp.map(g=>g.name).join(' & ')}`);
   grp.forEach((g,i)=>{busy(g);g.inPhoto=true;g.sp0=g.speed;g.speed=Math.max(g.sp0,2.6);g.goto(xs[i],16.4,()=>{g.root.rotation.y=Math.PI;g.say(pick(['ยิ้ม~','ชีส!','✌️','💖']),2);arrived++})});
@@ -966,7 +985,7 @@ function countdown(cb){const el=$('#count');let n=3;const step=()=>{if(n===0){el
 function renderAlbum(){$('#galEmpty').style.display=photos.length?'none':'block';const gal=$('#gal');gal.innerHTML='';photos.slice(0,24).forEach(p=>{const b=document.createElement('button');const im=document.createElement('img');im.src=p.url;im.alt='รูป '+p.names.join(', ');b.appendChild(im);b.onclick=()=>openPhoto(p.url);gal.appendChild(b)})}
 function openPhoto(u){$('#mImg').src=u;$('#modal').classList.add('on')}
 $('#mClose').onclick=()=>$('#modal').classList.remove('on');
-$('#shot').onclick=()=>shoot(camera,[me.name]);
+$('#shot').onclick=()=>openPhotoPicker();
 
 /* ---------- audio ---------- */
 let ac=null,musicOn=false,musicT=null;
@@ -996,7 +1015,7 @@ function command(user,text){text=String(text).trim();user=String(user).trim().sl
   if(/^ธีม/.test(t)){const M={'ชมพู':'pink','คลาสสิก':'classic','หิมะ':'winter','ลูกกวาด':'candy','น้ำเงิน':'royal','ทอง':'royal','นางฟ้า':'angel'};for(const k in M)if(t.includes(k)){if(clock.elapsedTime-lastTheme<30){c.say('รอแป๊บนะ~');return}lastTheme=clock.elapsedTime;applyTheme(M[k],true,true);snapUndo();feed('ต้นคริสต์มาส',`${c.name} เปลี่ยนธีมต้นไม้เป็น ${THEMES[M[k]].n}`,true);return}}
   if(/^(อวยพร|wish)/.test(t))return actWish(c,text.replace(/^(อวยพร|wish)\s*/i,'')||'Merry Christmas!');
   if(/ของขวัญ|gift/.test(t))return actGift(c,other||nearestOther(c));
-  if(/ถ่ายรูป|photo/.test(t))return actPhoto(c,other);
+  if(/ถ่ายรูป|photo/.test(t)){const ats=[...text.matchAll(/@(\S+)/g)].map(m=>byName(m[1])).filter(Boolean);return actPhoto(c,ats.length?ats:other)}
   if(/นั่ง|ม้านั่ง|bench|date/.test(t))return actBench(c,other);
   if(/ป๊อปคอร์น|ป๊อบคอร์น|popcorn/.test(t))return actBuy(c,'popcorn');
   if(/ชาไทย|thai ?tea/.test(t))return actBuy(c,'thaitea');
@@ -1028,7 +1047,7 @@ const BOTC=['ไฟกระพริบ','ไฟวิ่ง','ไฟสาย�
 let bots=true,botT=4;
 
 /* ---------- activity panel ---------- */
-const ACTS=[['📝','English Quiz A1–C1',()=>qzOpen()],['🎄','สตูดิโอแต่งต้นคริสต์มาส',()=>enterStudio()],['🎁','ส่งของขวัญ',()=>actGift(me,nearestOther(me))],['📷','ถ่ายรูป Photobooth',()=>actPhoto(me,nearestOther(me))],
+const ACTS=[['📝','English Quiz A1–C1',()=>qzOpen()],['🎄','สตูดิโอแต่งต้นคริสต์มาส',()=>enterStudio()],['🎁','ส่งของขวัญ',()=>actGift(me,nearestOther(me))],['📷','ถ่ายรูป Photobooth',()=>openPhotoPicker()],
   ['🍿','ป๊อปคอร์น & เครื่องดื่ม',()=>openSheet('menu')],['🎬','โรงหนังกลางแจ้ง',()=>openSheet('cinema')],['☕','ร้านโกโก้ / ขนม',()=>Math.random()<.6?actCocoa(me):actPastry(me)],['🍪','ทำคุกกี้ขนมปังขิง',()=>actCookie(me)],['⛸️','เล่นสเก็ตน้ำแข็ง',()=>actSkate(me)],
   ['⛄','เล่นหิมะ / ปั้นตุ๊กตาหิมะ',()=>actSnow(me)],['👗','เดินแฟชั่นโชว์',()=>actFashion(me)],['💕','ม้านั่งคู่รัก',()=>actBench(me,nearestOther(me))],['🗺️','เที่ยวตลาด',()=>actWander(me)]];
 ACTS.forEach(([i,n,f])=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i>${i}</i>`;b.append(n);b.onclick=()=>{f();$('#acts').classList.remove('on')};$('#acts').appendChild(b)});
@@ -1046,6 +1065,24 @@ function syncDress(){const o=me.o;$('#pName').value=me.name;const re=()=>{me.reb
   tiles($('#outfits'),Object.entries(OUTFITS).map(([k,v])=>[k,v.n,v.main]),o.costume?null:o.outfit,k=>actDress(me,k));
   tiles($('#costumes'),Object.entries(COSTUMES).map(([k,v])=>[k,v.n,v.main]),o.costume,k=>actDress(me,k))}
 $('#pName').onchange=e=>{if(acct){e.target.value=me.name;return}const v=e.target.value.trim().slice(0,14);if(v&&!byName(v)){me.name=v;me.setLabel();saveMe()}else e.target.value=me.name};
+/* photo friend picker */
+let phSel=[];
+function openPhotoPicker(){phSel=phSel.filter(c=>chars.includes(c)&&c!==me);$('#phSearch').value='';openSheet('photo');renderPhoto()}
+function renderPhoto(){const q=$('#phSearch').value.trim().toLowerCase(),el=$('#phList');el.innerHTML='';
+  const others=chars.filter(c=>c!==me&&(!q||c.name.toLowerCase().includes(q)));const online=others.filter(c=>c.kind!=='npc'),npc=others.filter(c=>c.kind==='npc');
+  const sec=(t,cls)=>{const h=document.createElement('div');h.className='phSec';h.innerHTML=`<span class="dot ${cls}"></span>`;h.append(t);el.appendChild(h)};
+  const row=c=>{const on=phSel.includes(c),b=document.createElement('button');b.type='button';b.className='phRow';b.setAttribute('aria-pressed',on);b.disabled=!on&&phSel.length>=3;
+    const st=c.sit?'กำลังนั่งพัก':c.skate?'กำลังเล่นสเก็ต':c.inPhoto?'กำลังถ่ายรูป':c.target?'กำลังเดินเที่ยว':'อยู่ในตลาด';
+    const t=document.createElement('span');t.textContent=(c.kind==='npc'?'':'🟢 ')+c.name;const sm=document.createElement('small');sm.textContent=(c.kind==='npc'?'ชาวตลาด (NPC) • ':'ออนไลน์ • ')+st;t.appendChild(sm);
+    b.append(t);const ck=document.createElement('span');ck.className='ck';b.appendChild(ck);b.onclick=()=>{phSel=on?phSel.filter(x=>x!==c):[...phSel,c];renderPhoto()};el.appendChild(b)};
+  sec(`ออนไลน์ตอนนี้ ${online.length} คน`,'');if(online.length)online.forEach(row);else{const p=document.createElement('p');p.className='note';p.style.margin='0 0 6px';p.textContent=q?'ไม่พบเพื่อนที่ออนไลน์ชื่อนี้':'ยังไม่มีเพื่อนออนไลน์ เมื่อผู้ชม LIVE พิมพ์ “เข้าร่วม” จะขึ้นที่นี่';el.appendChild(p)}
+  if(npc.length){sec(`ชาวตลาด (NPC) ${npc.length} คน`,'npc');npc.forEach(row)}
+  $('#phPicked').textContent=phSel.length?`เลือกแล้ว ${phSel.length}/3: ${phSel.map(c=>c.name).join(', ')}`:'เลือกเพื่อนได้สูงสุด 3 คน (ถ่ายรวมกับคุณได้ 4 คน)';
+  $('#phGo').textContent=phSel.length?`📸 ไปถ่ายรูปกับ ${phSel.length} คน`:'📸 เลือกเพื่อนก่อน หรือกดถ่ายคนเดียว';$('#phGo').disabled=!phSel.length;$('#phGo').style.opacity=phSel.length?1:.5}
+$('#phSearch').oninput=renderPhoto;
+$('#phGo').onclick=()=>{if(!phSel.length)return;stopTour();const sel=phSel.slice();closeSheets();actPhoto(me,sel)};
+$('#phSolo').onclick=()=>{stopTour();closeSheets();actPhoto(me,[])};
+$('#phView').onclick=()=>{closeSheets();shoot(camera,[me.name])};
 function renderFriends(){const el=$('#flist');el.innerHTML='';chars.filter(c=>c!==me).sort((a,b)=>(a.kind==='npc')-(b.kind==='npc')).forEach(c=>{const r=document.createElement('div');r.className='fr';
   const n=document.createElement('b');n.textContent=(c.kind==='viewer'?'🔴 ':'')+c.name;r.appendChild(n);
   [['🎁',()=>actGift(me,c)],['📷 คู่',()=>actPhoto(me,c)],['💕 นั่ง',()=>actBench(me,c)],['🎬',()=>actCinema(me,c)]].forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;r.appendChild(b)});el.appendChild(r)})}
